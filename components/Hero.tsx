@@ -7,9 +7,7 @@ import { motion } from "framer-motion";
 import {
   ArrowUpRight,
   Github,
-  Terminal,
   Braces,
-  Circle,
   GraduationCap,
 } from "lucide-react";
 
@@ -102,11 +100,6 @@ export default function Hero() {
           <span className="ml-3 font-mono text-[11px] text-[#858585]">
             larissa.dev / profile
           </span>
-        </div>
-
-        <div className="flex items-center gap-2 font-mono text-[10px] text-[#A6A6A6]">
-          <Circle size={7} className="fill-[#4EC9B0] text-[#4EC9B0]" />
-          AVAILABLE TO BUILD
         </div>
       </div>
 
@@ -262,22 +255,6 @@ export default function Hero() {
                   {"//"} Currently writing the next chapter...
                 </div>
               </div>
-            </div>
-
-            {/* Rodapé */}
-            <div className="flex items-center justify-between border-t border-[#27272A] bg-[#111113] px-4 py-2.5">
-              <div className="flex items-center gap-3 font-mono text-[10px] text-[#858585]">
-                <span className="flex items-center gap-1.5">
-                  <Terminal size={12} className="text-[#569CD6]" />
-                  main
-                </span>
-
-                <span>UTF-8</span>
-              </div>
-
-              <span className="font-mono text-[10px] text-[#4EC9B0]">
-                Ready to compile
-              </span>
             </div>
           </div>
 
