@@ -4,27 +4,27 @@ import { useEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<string | null>(null);
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
 
   useEffect(() => {
-    try {
-      const t = document.documentElement.getAttribute("data-theme") || localStorage.getItem("theme");
-      setTheme(t || "dark");
-    } catch (e) {
-      setTheme("dark");
-    }
+    const savedTheme = localStorage.getItem("theme");
+    const currentTheme =
+      document.documentElement.getAttribute("data-theme") ||
+      savedTheme ||
+      "dark";
+
+    const normalizedTheme = currentTheme === "light" ? "light" : "dark";
+
+    setTheme(normalizedTheme);
+    document.documentElement.setAttribute("data-theme", normalizedTheme);
   }, []);
 
   const toggle = () => {
-    const next = theme === "light" ? "dark" : "light";
-    console.log("ThemeToggle: toggling theme", { from: theme, to: next });
-    setTheme(next);
-    try {
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("theme", next);
-    } catch (e) {
-      console.error("ThemeToggle: erro ao salvar tema", e);
-    }
+    const nextTheme = theme === "light" ? "dark" : "light";
+
+    setTheme(nextTheme);
+    document.documentElement.setAttribute("data-theme", nextTheme);
+    localStorage.setItem("theme", nextTheme);
   };
 
   return (
@@ -32,13 +32,14 @@ export default function ThemeToggle() {
       type="button"
       aria-label="Alternar tema"
       aria-pressed={theme === "light"}
-      onClick={() => {
-        console.log("ThemeToggle: click", theme);
-        toggle();
-      }}
-      className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 p-2 text-gray-400 transition-colors hover:text-white"
+      onClick={toggle}
+      className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-gray-400 transition-all duration-300 hover:border-cyan-400/30 hover:bg-cyan-400/[0.06] hover:text-cyan-400"
     >
-      {theme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+      {theme === "light" ? (
+        <Moon size={17} strokeWidth={1.8} />
+      ) : (
+        <Sun size={17} strokeWidth={1.8} />
+      )}
     </button>
   );
 }

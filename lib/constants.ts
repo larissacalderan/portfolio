@@ -11,7 +11,7 @@ export const SITE_CONFIG = {
 export const SOCIAL_LINKS = {
   instagram: "https://www.instagram.com/larissacalderan/",
   github: "https://github.com/larissacalderan",
-  discord: "https://discord.gg/zKZn94BgBY",
+  discord: "https://discord.gg/fjYWJSpXM4",
   whatsapp: "https://wa.me/5543996767663",
 } as const;
 
