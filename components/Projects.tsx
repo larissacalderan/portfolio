@@ -180,33 +180,29 @@ export default function Projects() {
             const accent = PROJECT_COLORS[index % PROJECT_COLORS.length];
 
             return (
-              <article
+              <a
                 key={repo.id}
-                className="group relative flex min-h-[160px] flex-col overflow-hidden rounded-xl border border-[#303038] bg-[#111113] p-4 transition-all duration-200 hover:border-[#55555F] hover:bg-[#151518]"
+                href={repo.html_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Abrir projeto ${repo.name} no GitHub`}
+                className="group relative flex min-h-[160px] flex-col overflow-hidden rounded-xl border border-[#303038] bg-[#111113] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#55555F] hover:bg-[#151518] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3794FF]"
               >
                 <div className="mb-3 flex items-center justify-between">
-                  <a
-                    href={repo.html_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-semibold transition-colors hover:brightness-125"
+                  <span
+                    className="text-sm font-semibold transition-colors group-hover:brightness-125"
                     style={{
                       ...CODE_FONT,
                       color: accent,
                     }}
                   >
                     {repo.name}
-                  </a>
+                  </span>
 
-                  <a
-                    href={repo.html_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Abrir ${repo.name} no GitHub`}
-                    className="text-gray-500 transition-colors hover:text-[#3794FF]"
-                  >
-                    <ExternalLink size={14} />
-                  </a>
+                  <ExternalLink
+                    size={14}
+                    className="text-gray-500 transition-colors group-hover:text-[#3794FF]"
+                  />
                 </div>
 
                 <p className="line-clamp-2 min-h-9 text-xs leading-relaxed text-gray-400">
@@ -260,20 +256,7 @@ export default function Projects() {
                     {formatDate(repo.updated_at)}
                   </span>
                 </div>
-
-                {repo.homepage && (
-                  <a
-                    href={repo.homepage}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex w-fit items-center gap-1 text-[10px] font-semibold"
-                    style={{ color: accent }}
-                  >
-                    Ver demonstração
-                    <ExternalLink size={10} />
-                  </a>
-                )}
-              </article>
+              </a>
             );
           })}
         </div>
