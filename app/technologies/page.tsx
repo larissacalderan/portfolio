@@ -9,8 +9,6 @@ import {
   Database,
   Wrench,
   ShieldCheck,
-  Layers3,
-  Terminal,
 } from "lucide-react";
 
 import Header from "@/components/Header";
@@ -51,7 +49,7 @@ const categoryStyles = [
     label: "02 / DATA & BACKEND",
   },
   {
-    color: "#C586C0",
+    color: "#DCDCAA",
     icon: Wrench,
     label: "03 / TOOLS",
   },
@@ -91,19 +89,9 @@ function TechnologyItem({
     <motion.div
       whileHover={{ y: -3 }}
       transition={{ duration: 0.2 }}
-      className="group relative flex min-w-0 items-center gap-3 overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.025] px-3 py-3 transition-all duration-300 hover:border-white/20 hover:bg-white/[0.045]"
+      className="group flex min-w-0 items-center gap-3 rounded-lg border border-[#27272A] bg-[#111113] px-3 py-3 transition-all duration-300 hover:border-[#569CD6]"
     >
-      <span
-        className="absolute inset-y-0 left-0 w-[2px] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ backgroundColor: accent }}
-      />
-
-      <div
-        className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/[0.08] bg-white/[0.035]"
-        style={{
-          boxShadow: `inset 0 0 15px ${accent}0D`,
-        }}
-      >
+      <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#27272A] bg-[#09090B]">
         {hasIconError ? (
           <span
             className="text-[10px] font-semibold tracking-wide"
@@ -126,20 +114,14 @@ function TechnologyItem({
       </div>
 
       <div className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-medium text-gray-300 transition-colors duration-300 group-hover:text-white">
+        <span className="block truncate text-sm font-medium text-[#D4D4D4] transition-colors duration-300 group-hover:text-[#4EC9B0]">
           {name}
-        </span>
-        <span
-          className="mt-0.5 block font-mono text-[9px] uppercase tracking-wider opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          style={{ color: accent }}
-        >
-          technology
         </span>
       </div>
 
       <span
-        className="h-1.5 w-1.5 shrink-0 rounded-full opacity-30 transition-all duration-300 group-hover:opacity-100 group-hover:shadow-[0_0_8px_currentColor]"
-        style={{ backgroundColor: accent, color: accent }}
+        className="h-1.5 w-1.5 shrink-0 rounded-full"
+        style={{ backgroundColor: accent }}
       />
     </motion.div>
   );
@@ -154,39 +136,26 @@ export default function TechnologiesPage() {
       <Header />
 
       <div className="relative z-10 mx-auto flex w-full max-w-5xl grow flex-col pt-28 pb-8">
-        {/* Introdução */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="mb-10"
         >
-          <div className="mb-5 flex items-center gap-2">
-            <Terminal size={15} className="text-[#C586C0]" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C586C0]">
-              tech.stack
-            </span>
-            <span className="h-px w-10 bg-white/10" />
-            <span className="font-mono text-[10px] text-gray-600">
-              technologies.json
-            </span>
-          </div>
-
-          <h1 className="text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl">
-            My{" "}
-            <span className="bg-gradient-to-r from-[#569CD6] via-[#4EC9B0] to-[#C586C0] bg-clip-text text-transparent">
-              technologies.
+          <h1 className="text-4xl font-semibold tracking-[-0.05em] text-[#D4D4D4] sm:text-5xl">
+            Minhas{" "}
+            <span className="text-[#569CD6]">
+              tecnologias.
             </span>
           </h1>
 
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-gray-400 sm:text-base">
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#B0B0B0] sm:text-base">
             Ferramentas, linguagens e tecnologias que fazem parte da minha
             jornada no desenvolvimento de software. Cada uma representa
             mais uma possibilidade de transformar ideias em soluções.
           </p>
         </motion.div>
 
-        {/* Categorias */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -203,22 +172,13 @@ export default function TechnologiesPage() {
               <motion.section
                 key={category.title}
                 variants={itemVariants}
-                className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 transition-colors duration-300 hover:border-white/[0.13] sm:p-7"
+                className="relative overflow-hidden rounded-xl border border-[#27272A] bg-[#111113] p-5 transition-colors duration-300 hover:border-[#569CD6] sm:p-7"
               >
-                <div
-                  className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full opacity-[0.045] blur-[70px]"
-                  style={{ backgroundColor: style.color }}
-                />
-
                 <div className="relative mb-6 flex items-center justify-between gap-4">
                   <div className="flex min-w-0 items-center gap-3">
                     <div
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border"
-                      style={{
-                        color: style.color,
-                        borderColor: `${style.color}30`,
-                        backgroundColor: `${style.color}0D`,
-                      }}
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#27272A] bg-[#09090B]"
+                      style={{ color: style.color }}
                     >
                       <CategoryIcon size={18} />
                     </div>
@@ -231,20 +191,19 @@ export default function TechnologiesPage() {
                         {style.label}
                       </span>
 
-                      <h2 className="truncate text-lg font-semibold tracking-tight text-white sm:text-xl">
+                      <h2 className="truncate text-lg font-semibold tracking-tight text-[#D4D4D4] sm:text-xl">
                         {category.title}
                         <span style={{ color: style.color }}>.</span>
                       </h2>
                     </div>
                   </div>
 
-                  <span className="shrink-0 rounded-md border border-white/[0.08] bg-white/[0.025] px-2.5 py-1 font-mono text-[10px] text-gray-500">
-                    {String(category.technologies.length).padStart(2, "0")}{" "}
-                    items
+                  <span className="shrink-0 rounded-md border border-[#27272A] bg-[#09090B] px-2.5 py-1 font-mono text-[10px] text-[#858585]">
+                    {String(category.technologies.length).padStart(2, "0")} items
                   </span>
                 </div>
 
-                <p className="relative mb-5 max-w-2xl text-sm leading-6 text-gray-500">
+                <p className="relative mb-5 max-w-2xl text-sm leading-6 text-[#858585]">
                   {category.description}
                 </p>
 
@@ -263,7 +222,6 @@ export default function TechnologiesPage() {
           })}
         </motion.div>
 
-        {/* Rodapé da página */}
         <div className="mt-auto pt-12">
           <Footer />
         </div>

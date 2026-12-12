@@ -6,10 +6,14 @@ import Link from "next/link";
 import { SOCIAL_CARDS } from "@/lib/constants";
 
 export default function SocialCards() {
+  const socialLinks = SOCIAL_CARDS.filter(
+    (link) => link.name.toLowerCase() !== "github"
+  );
+
   return (
     <section aria-label="Redes sociais">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {SOCIAL_CARDS.map((link) => (
+      <div className="flex flex-wrap justify-center gap-3">
+        {socialLinks.map((link) => (
           <Link
             key={link.name}
             href={link.url}
@@ -21,7 +25,7 @@ export default function SocialCards() {
                 "--hover-color": link.color || "#22d3ee",
               } as React.CSSProperties
             }
-            className="group relative flex min-h-[68px] items-center gap-3 overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 transition-all duration-300 hover:-translate-y-1 hover:border-(--hover-color) hover:bg-white/[0.04] hover:shadow-lg hover:shadow-black/10"
+            className="group relative flex min-h-[68px] w-full max-w-[220px] items-center gap-3 overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 transition-all duration-300 hover:-translate-y-1 hover:border-(--hover-color) hover:bg-white/[0.04] hover:shadow-lg hover:shadow-black/10"
           >
             {/* EFEITO DE HOVER */}
             <div

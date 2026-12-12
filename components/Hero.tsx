@@ -6,21 +6,19 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
-  Code2,
   Github,
   Terminal,
   Braces,
-  Sparkles,
-  ChevronRight,
   Circle,
+  GraduationCap,
 } from "lucide-react";
 
 const technologies = [
   { name: "JavaScript", color: "#F0DB4F" },
   { name: "TypeScript", color: "#569CD6" },
-  { name: "React", color: "#61DAFB" },
+  { name: "React", color: "#4EC9B0" },
   { name: "Next.js", color: "#D4D4D4" },
-  { name: "Java", color: "#E8A05A" },
+  { name: "Java", color: "#CE9178" },
 ];
 
 const codeLines = [
@@ -29,7 +27,7 @@ const codeLines = [
     content: (
       <>
         <span className="text-[#C586C0]">const</span>{" "}
-        <span className="text-[#9CDCFE]">developer</span>{" "}
+        <span className="text-[#DCDCAA]">developer</span>{" "}
         <span className="text-[#D4D4D4]">= {"{"}</span>
       </>
     ),
@@ -91,30 +89,23 @@ const codeLines = [
 
 export default function Hero() {
   return (
-    <section className="relative isolate overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
-      {/* Efeitos de luz */}
-      <div className="pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full bg-blue-500/[0.07] blur-[100px]" />
-      <div className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-purple-500/[0.07] blur-[100px]" />
-
-      {/* Cabeçalho do componente */}
-      <div className="relative flex items-center justify-between border-b border-white/[0.08] px-5 py-3">
+    <section className="relative isolate overflow-hidden rounded-xl border border-[#27272A] bg-[#09090B]">
+      {/* Cabeçalho */}
+      <div className="relative flex items-center justify-between border-b border-[#27272A] bg-[#111113] px-5 py-3">
         <div className="flex items-center gap-2">
           <div className="flex gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#F14C4C]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#CCA700]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#23D18B]" />
           </div>
 
-          <span className="ml-3 font-mono text-[11px] text-gray-500">
+          <span className="ml-3 font-mono text-[11px] text-[#858585]">
             larissa.dev / profile
           </span>
         </div>
 
-        <div className="flex items-center gap-2 font-mono text-[10px] text-gray-500">
-          <Circle
-            size={7}
-            className="fill-[#4EC9B0] text-[#4EC9B0]"
-          />
+        <div className="flex items-center gap-2 font-mono text-[10px] text-[#A6A6A6]">
+          <Circle size={7} className="fill-[#4EC9B0] text-[#4EC9B0]" />
           AVAILABLE TO BUILD
         </div>
       </div>
@@ -127,57 +118,62 @@ export default function Hero() {
           transition={{ duration: 0.7 }}
           className="relative z-10 min-w-0"
         >
-          <div className="mb-7 flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-purple-400/20 bg-purple-400/[0.08]">
-              <Sparkles size={17} className="text-purple-300" />
-            </div>
-
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-purple-300">
-                Beyond the code
-              </p>
-              <p className="text-xs text-gray-500">
-                Um pouco sobre mim
-              </p>
-            </div>
-          </div>
-
-          <p className="mb-2 font-mono text-sm text-[#4EC9B0]">
+          <p className="mb-3 font-mono text-sm text-[#4EC9B0]">
             {"<"} hello, world! {"/>"}
           </p>
 
-          <h1 className="text-5xl font-semibold tracking-[-0.06em] text-white sm:text-6xl xl:text-7xl">
+          <h1 className="text-5xl font-semibold tracking-[-0.06em] text-[#D4D4D4] sm:text-6xl xl:text-7xl">
             Larissa
-            <span className="block bg-gradient-to-r from-[#569CD6] via-[#C586C0] to-[#CE9178] bg-clip-text text-transparent">
+            <span className="block text-[#569CD6]">
               Calderan.
             </span>
           </h1>
 
           <div className="mt-5 flex flex-wrap items-center gap-2">
-            <span className="rounded-md border border-[#4EC9B0]/20 bg-[#4EC9B0]/[0.07] px-2.5 py-1 font-mono text-xs text-[#4EC9B0]">
+            <span className="rounded-md border border-[#4EC9B0]/30 bg-[#4EC9B0]/10 px-2.5 py-1 font-mono text-xs text-[#4EC9B0]">
               Full-Stack Developer
-            </span>
-
-            <span className="rounded-md border border-[#569CD6]/20 bg-[#569CD6]/[0.07] px-2.5 py-1 font-mono text-xs text-[#569CD6]">
-              Software Engineering
             </span>
           </div>
 
-          <p className="mt-6 max-w-lg text-sm leading-7 text-gray-400 sm:text-base">
+          {/* Graduação */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="mt-4 flex max-w-sm items-center gap-3 rounded-lg border border-[#27272A] bg-[#111113] px-4 py-3"
+          >
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#4EC9B0]/20 bg-[#4EC9B0]/10">
+              <GraduationCap
+                size={20}
+                className="text-[#4EC9B0]"
+              />
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-medium text-[#D4D4D4]">
+                Graduanda em Engenharia de Software
+              </p>
+            </div>
+
+            <span className="shrink-0 rounded border border-[#4EC9B0]/25 px-2 py-1 font-mono text-[10px] text-[#4EC9B0]">
+              2027
+            </span>
+          </motion.div>
+
+          <p className="mt-6 max-w-lg text-sm leading-7 text-[#B0B0B0] sm:text-base">
             Transformo ideias em soluções digitais através do código.
             Tenho interesse especial por desenvolvimento backend,
             arquitetura de software e cybersecurity. Estou sempre
             explorando, construindo e aprendendo algo novo.
           </p>
 
-          {/* Ações */}
+          {/* Botões */}
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/projects"
-              className="group inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-black transition-all duration-300 hover:-translate-y-1 hover:bg-[#D4D4D4]"
+              className="group inline-flex items-center gap-2 rounded-md bg-[#007ACC] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#1685CC]"
             >
               Explorar projetos
-
               <ArrowUpRight
                 size={16}
                 className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -188,41 +184,24 @@ export default function Hero() {
               href="https://github.com/larissacalderan"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-5 py-3 text-sm text-gray-300 transition-all duration-300 hover:border-white/25 hover:bg-white/[0.04] hover:text-white"
+              className="inline-flex items-center gap-2 rounded-md border border-[#27272A] bg-[#111113] px-5 py-3 text-sm text-[#D4D4D4] transition-all duration-300 hover:border-[#569CD6] hover:text-[#569CD6]"
             >
               <Github size={16} />
               GitHub
             </Link>
           </div>
-
-          {/* Informações complementares */}
-          <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/[0.08] pt-6">
-            <div className="flex items-center gap-2">
-              <Code2 size={15} className="text-[#569CD6]" />
-              <span className="font-mono text-[11px] text-gray-500">
-                Always building
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <Braces size={15} className="text-[#C586C0]" />
-              <span className="font-mono text-[11px] text-gray-500">
-                Driven by curiosity
-              </span>
-            </div>
-          </div>
         </motion.div>
 
-        {/* Editor de código */}
+        {/* Editor */}
         <motion.div
           initial={{ opacity: 0, y: 22, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.15 }}
           className="relative min-w-0"
         >
-          {/* Identificação flutuante */}
-          <div className="absolute -right-2 -top-7 z-20 hidden items-center gap-2 rounded-xl border border-white/10 bg-[#111318] p-2.5 shadow-xl sm:flex">
-            <div className="relative h-9 w-9 overflow-hidden rounded-lg">
+          {/* Identificação */}
+          <div className="absolute -right-2 -top-7 z-20 hidden items-center gap-2 rounded-lg border border-[#27272A] bg-[#111113] p-2.5 shadow-xl sm:flex">
+            <div className="relative h-9 w-9 overflow-hidden rounded-md">
               <Image
                 src="/me.jpg"
                 alt="Larissa Calderan"
@@ -233,7 +212,7 @@ export default function Hero() {
             </div>
 
             <div className="pr-2">
-              <p className="text-xs font-medium text-white">
+              <p className="text-xs font-medium text-[#D4D4D4]">
                 Larissa
               </p>
               <p className="font-mono text-[10px] text-[#4EC9B0]">
@@ -242,20 +221,20 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0D1117]/95 shadow-2xl shadow-black/20">
-            {/* Abas */}
-            <div className="flex items-center justify-between border-b border-white/[0.08] bg-white/[0.025]">
-              <div className="flex items-center gap-2 border-r border-white/[0.08] bg-white/[0.035] px-4 py-3">
-                <Braces size={14} className="text-[#E8A05A]" />
+          {/* Janela de código */}
+          <div className="overflow-hidden rounded-lg border border-[#27272A] bg-[#09090B] shadow-2xl shadow-black/40">
+            <div className="flex items-center justify-between border-b border-[#27272A] bg-[#111113]">
+              <div className="flex items-center gap-2 border-r border-[#27272A] bg-[#09090B] px-4 py-3">
+                <Braces size={14} className="text-[#DCDCAA]" />
 
-                <span className="font-mono text-xs text-gray-300">
+                <span className="font-mono text-xs text-[#D4D4D4]">
                   about.ts
                 </span>
 
                 <span className="h-1.5 w-1.5 rounded-full bg-[#569CD6]" />
               </div>
 
-              <span className="px-4 font-mono text-[10px] text-gray-600">
+              <span className="px-4 font-mono text-[10px] text-[#858585]">
                 TypeScript
               </span>
             </div>
@@ -269,7 +248,7 @@ export default function Hero() {
 
                 {codeLines.map((line) => (
                   <div key={line.number} className="flex gap-5">
-                    <span className="w-4 shrink-0 select-none text-right text-gray-700">
+                    <span className="w-4 shrink-0 select-none text-right text-[#858585]">
                       {line.number}
                     </span>
 
@@ -285,11 +264,11 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Rodapé do editor */}
-            <div className="flex items-center justify-between border-t border-white/[0.08] bg-white/[0.025] px-4 py-2.5">
-              <div className="flex items-center gap-3 font-mono text-[10px] text-gray-500">
+            {/* Rodapé */}
+            <div className="flex items-center justify-between border-t border-[#27272A] bg-[#111113] px-4 py-2.5">
+              <div className="flex items-center gap-3 font-mono text-[10px] text-[#858585]">
                 <span className="flex items-center gap-1.5">
-                  <Terminal size={12} />
+                  <Terminal size={12} className="text-[#569CD6]" />
                   main
                 </span>
 
@@ -304,19 +283,11 @@ export default function Hero() {
 
           {/* Tecnologias */}
           <div className="mt-5">
-            <div className="mb-3 flex items-center gap-2">
-              <ChevronRight size={14} className="text-[#C586C0]" />
-
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-gray-500">
-                Tools I work with
-              </span>
-            </div>
-
             <div className="flex flex-wrap gap-2">
               {technologies.map((tech) => (
                 <span
                   key={tech.name}
-                  className="rounded-md border border-white/[0.08] bg-white/[0.025] px-3 py-2 font-mono text-[11px] transition-all duration-300 hover:-translate-y-0.5 hover:border-white/20"
+                  className="rounded-md border border-[#27272A] bg-[#111113] px-3 py-2 font-mono text-[11px] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#569CD6]/60"
                   style={{ color: tech.color }}
                 >
                   {tech.name}
@@ -325,16 +296,6 @@ export default function Hero() {
             </div>
           </div>
         </motion.div>
-      </div>
-
-      {/* Rodapé */}
-      <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] px-6 py-3 font-mono text-[10px] text-gray-600 sm:px-8">
-        <span>LATITUDE: CURIOSITY / LONGITUDE: CREATIVITY</span>
-
-        <span className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#4EC9B0]" />
-          SYSTEM OPERATIONAL
-        </span>
       </div>
     </section>
   );
