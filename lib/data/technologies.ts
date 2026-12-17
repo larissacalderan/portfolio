@@ -7,6 +7,8 @@ export interface Technology {
 export interface TechnologyCategory {
   title: string;
   description: string;
+  /** Versão em inglês do título e da descrição. */
+  en: { title: string; description: string };
   technologies: Technology[];
 }
 
@@ -14,6 +16,10 @@ export const TECHNOLOGY_CATEGORIES: TechnologyCategory[] = [
   {
     title: "Front-end",
     description: "Linguagens, frameworks e bibliotecas de interface",
+    en: {
+      title: "Front-end",
+      description: "Languages, frameworks and UI libraries",
+    },
     technologies: [
       { name: "HTML", icon: "html.svg" },
       { name: "CSS", icon: "css.svg" },
@@ -27,6 +33,10 @@ export const TECHNOLOGY_CATEGORIES: TechnologyCategory[] = [
   {
     title: "Back-end",
     description: "Ambientes de execução, frameworks e arquitetura de APIs",
+    en: {
+      title: "Back-end",
+      description: "Runtimes, frameworks and API architecture",
+    },
     technologies: [
       { name: "Node.js", icon: "nodejs.png" },
       { name: "Express", icon: "expressjs.png" },
@@ -38,6 +48,7 @@ export const TECHNOLOGY_CATEGORIES: TechnologyCategory[] = [
   {
     title: "Banco de Dados",
     description: "SGBDs e ORMs",
+    en: { title: "Databases", description: "Database systems and ORMs" },
     technologies: [
       { name: "MongoDB", icon: "mongodb.svg" },
       { name: "Prisma", icon: "prisma.png" },
@@ -46,6 +57,10 @@ export const TECHNOLOGY_CATEGORIES: TechnologyCategory[] = [
   {
     title: "DevOps e Ferramentas",
     description: "Desenvolvimento, colaboração e deploy",
+    en: {
+      title: "DevOps & Tools",
+      description: "Development, collaboration and deployment",
+    },
     technologies: [
       { name: "Git", icon: "git.svg" },
       { name: "GitHub", icon: "githubdark.svg" },

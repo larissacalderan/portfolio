@@ -1,161 +1,145 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { Send, Loader2, MessageSquare } from "lucide-react";
-import { FORM_CONFIG } from "@/lib/constants";
-import type { FormStatus } from "@/types";
+import Image from "next/image";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
+import { FaDiscord, FaGithub, FaInstagram, FaWhatsapp } from "react-icons/fa6";
+
+import { SITE_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
+import { useLanguage } from "./LanguageProvider";
+
+function formatWhatsApp(url: string): string {
+  const digits = url.replace(/\D/g, "");
+  const match = digits.match(/^(\d{2})(\d{2})(\d{5})(\d{4})$/);
+
+  return match ? `+${match[1]} ${match[2]} ${match[3]}-${match[4]}` : digits;
+}
+
+function handleFromUrl(url: string): string {
+  const parts = url.replace(/\/+$/, "").split("/");
+  return `@${parts[parts.length - 1]}`;
+}
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+  const { language } = useLanguage();
+  const isPT = language === "PT";
+  const [copied, setCopied] = useState(false);
 
-  const [status, setStatus] = useState<FormStatus>("IDLE");
+  const channels = [
+    {
+      label: "E-mail",
+      value: SITE_CONFIG.email,
+      href: `mailto:${SITE_CONFIG.email}`,
+      Icon: Mail,
+    },
+    {
+      label: "WhatsApp",
+      value: formatWhatsApp(SOCIAL_LINKS.whatsapp),
+      href: SOCIAL_LINKS.whatsapp,
+      Icon: FaWhatsapp,
+    },
+    {
+      label: "GitHub",
+      value: handleFromUrl(SOCIAL_LINKS.github),
+      href: SOCIAL_LINKS.github,
+      Icon: FaGithub,
+    },
+    {
+      label: "Instagram",
+      value: handleFromUrl(SOCIAL_LINKS.instagram),
+      href: SOCIAL_LINKS.instagram,
+      Icon: FaInstagram,
+    },
+    {
+      label: "Discord",
+      value: isPT ? "Entrar no servidor" : "Join the server",
+      href: SOCIAL_LINKS.discord,
+      Icon: FaDiscord,
+    },
+  ];
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus("LOADING");
-
+  const copyEmail = async () => {
     try {
-      const response = await fetch(FORM_CONFIG.endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          ...formData,
-          _subject: `Novo contato de: ${formData.name} - ${formData.subject}`,
-          _captcha: "false",
-        }),
-      });
-
-      if (response.ok) {
-        setStatus("SUCCESS");
-        setFormData({ name: "", email: "", subject: "", message: "" });
-        setTimeout(() => setStatus("IDLE"), 5000);
-      } else {
-        setStatus("ERROR");
-      }
-    } catch (error) {
-      console.error(error);
-      setStatus("ERROR");
+      await navigator.clipboard.writeText(SITE_CONFIG.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${SITE_CONFIG.email}`;
     }
   };
 
-  const inputStyle =
-    "w-full bg-black/20 border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-white focus:border-white transition-all";
-
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4 }}
-      className="hover-card relative col-span-12 mt-4 overflow-hidden rounded-xl p-6 md:p-8"
-    >
-      <div className="relative z-10">
-        <h3 className="mb-6 flex items-center gap-2 text-xl font-bold text-white">
-          Vamos falar sobre seu próximo projeto
-        </h3>
+    <div>
+      <div className="flex flex-col gap-5 rounded-2xl border border-white/[0.08] bg-white/[0.015] p-5 sm:flex-row sm:items-center sm:p-6">
+        <Image
+          src="/me.jpg"
+          alt="Larissa Calderan"
+          width={72}
+          height={72}
+          className="h-[72px] w-[72px] rounded-xl border border-white/10 object-cover"
+        />
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {/* nome */}
-            <input
-              type="text"
-              name="name"
-              placeholder="Seu nome"
-              value={formData.name}
-              onChange={handleChange}
-              required
-              className={inputStyle}
-            />
+        <div className="min-w-0 flex-1">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-neutral-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+            {isPT ? "Aberta a oportunidades" : "Open to opportunities"}
+          </span>
+          <p className="mt-2 text-lg font-medium text-white">
+            Larissa Calderan
+          </p>
+          <p className="text-[13px] text-neutral-500">
+            {isPT
+              ? "Desenvolvedora Full Stack em formação"
+              : "Full stack developer in training"}
+          </p>
+        </div>
 
-            {/* email */}
-            <input
-              type="email"
-              name="email"
-              placeholder="Seu e-mail"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              className={inputStyle}
-            />
-          </div>
-
-          {/* assunto */}
-          <input
-            type="text"
-            name="subject"
-            placeholder="Assunto"
-            value={formData.subject}
-            onChange={handleChange}
-            required
-            className={inputStyle}
-          />
-
-          {/* mensagem */}
-          <textarea
-            name="message"
-            placeholder="Sua mensagem..."
-            rows={4}
-            value={formData.message}
-            onChange={handleChange}
-            required
-            className={`${inputStyle} resize-none`}
-          />
-
-          {/* botão */}
-          <button
-            type="submit"
-            disabled={status === "LOADING" || status === "SUCCESS"}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 self-end rounded-lg border border-white/10 bg-white/5 px-6 py-3 text-sm font-medium text-white transition-all hover:border-white/50 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50 md:w-auto"
-          >
-            {status === "LOADING" ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" /> Enviando...
-              </>
-            ) : status === "SUCCESS" ? (
-              <>Mensagem enviada!</>
-            ) : (
-              <>Enviar mensagem</>
-            )}
-          </button>
-
-          {/* feedback */}
-          {/*           {status === "SUCCESS" && (
-            <motion.p 
-              initial={{ opacity: 0, y: 10 }} 
-              animate={{ opacity: 1, y: 0 }} 
-              className="text-green-400 text-xs text-center font-medium mt-2 bg-green-500/10 p-2 rounded border border-green-500/20"
-            >
-              Obrigado! Sua mensagem foi enviada com sucesso. Entrarei em contato em breve.
-            </motion.p>
-          )} */}
-
-          {status === "ERROR" && (
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mt-2 rounded border border-red-500/20 bg-red-500/10 p-2 text-center text-xs font-medium text-red-400"
-            >
-              Ocorreu um erro ao enviar. Por favor, tente novamente mais tarde.
-            </motion.p>
-          )}
-        </form>
+        <button
+          type="button"
+          onClick={() => void copyEmail()}
+          className="flex shrink-0 items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 text-[13px] font-medium text-black transition-colors hover:bg-neutral-200"
+        >
+          {copied ? <Check size={14} /> : <Copy size={14} />}
+          {copied
+            ? isPT
+              ? "E-mail copiado"
+              : "Email copied"
+            : isPT
+              ? "Copiar e-mail"
+              : "Copy email"}
+        </button>
       </div>
-    </motion.section>
+
+      <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
+        {channels.map(({ label, value, href, Icon }) => (
+          <li key={label} className="border-b border-white/[0.07]">
+            <a
+              href={href}
+              target={href.startsWith("mailto:") ? undefined : "_blank"}
+              rel="noopener noreferrer"
+              className="group flex items-center gap-4 py-4"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 text-neutral-400 transition-colors group-hover:border-white/40 group-hover:text-white">
+                <Icon size={15} />
+              </span>
+
+              <span className="min-w-0 flex-1">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-500">
+                  {label}
+                </span>
+                <span className="block truncate text-sm text-neutral-200 group-hover:text-white">
+                  {value}
+                </span>
+              </span>
+
+              <ArrowUpRight
+                size={14}
+                className="shrink-0 text-neutral-600 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

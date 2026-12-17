@@ -1,229 +1,133 @@
-
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
 import {
-  Github,
-  ExternalLink,
-  Star,
+  ArrowUpRight,
+  FolderCode,
   GitFork,
   RefreshCw,
+  Star,
 } from "lucide-react";
+import { FaGithub } from "react-icons/fa6";
 
-type GitHubRepo = {
-  id: number;
-  name: string;
-  full_name: string;
-  description: string | null;
-  html_url: string;
-  homepage: string | null;
-  language: string | null;
-  stargazers_count: number;
-  forks_count: number;
-  updated_at: string;
-  fork: boolean;
-  archived: boolean;
-  topics: string[];
-};
+import { GITHUB_USERNAME, useGitHubRepos } from "@/hooks/useGitHubRepos";
+import { useLanguage } from "./LanguageProvider";
 
-const GITHUB_USERNAME = "larissacalderan";
-
-const GITHUB_API = `https://api.github.com/users/${GITHUB_USERNAME}/repos?type=owner&sort=updated&direction=desc&per_page=100`;
-
-const PROJECT_COLORS = [
-  "#3794FF",
-  "#E879F9",
-  "#FACC15",
-  "#FB923C",
-  "#2DD4BF",
-  "#F472B6",
-];
-
-const CODE_FONT = {
-  fontFamily: 'Consolas, "Cascadia Code", "Courier New", monospace',
-};
+const MAX_PROJECTS = 6;
 
 export default function Projects() {
-  const [repositories, setRepositories] = useState<GitHubRepo[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
-  const [error, setError] = useState("");
-  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+  const { language } = useLanguage();
+  const isPT = language === "PT";
+  const { repos, error, loading, refresh } = useGitHubRepos();
 
-  const fetchRepositories = useCallback(async () => {
-    setRefreshing(true);
-
-    try {
-      const response = await fetch(GITHUB_API, {
-        headers: {
-          Accept: "application/vnd.github+json",
-        },
-        cache: "no-store",
-      });
-
-      if (!response.ok) {
-        const result = await response.json().catch(() => null);
-        throw new Error(
-          result?.message || "Não foi possível carregar os projetos."
-        );
-      }
-
-      const data: GitHubRepo[] = await response.json();
-
-      const projects = data
-        .filter((repo) => !repo.fork && !repo.archived)
-        .slice(0, 6);
-
-      setRepositories(projects);
-      setError("");
-      setLastUpdated(new Date());
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Ocorreu um erro ao conectar com o GitHub."
-      );
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void fetchRepositories();
-
-    const interval = window.setInterval(() => {
-      void fetchRepositories();
-    }, 10 * 60 * 1000);
-
-    return () => window.clearInterval(interval);
-  }, [fetchRepositories]);
+  const projects = (repos ?? []).slice(0, MAX_PROJECTS);
 
   const formatDate = (date: string) =>
-    new Intl.DateTimeFormat("pt-BR", {
-      day: "2-digit",
+    new Intl.DateTimeFormat(isPT ? "pt-BR" : "en-US", {
       month: "short",
       year: "numeric",
     }).format(new Date(date));
 
   return (
-    <section id="projetos" className="scroll-mt-24">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-            Projetos<span className="text-[#C586C0]">.</span>
-          </h2>
+    <div>
+      <div className="mb-5 flex items-center justify-between gap-4">
+        <p className="font-mono text-[11px] text-neutral-500">
+          {isPT
+            ? "Sincronizado com o GitHub · mais recentes primeiro"
+            : "Synced with GitHub · most recent first"}
+        </p>
 
-          <p className="mt-2 text-sm text-gray-500">
-            Algumas coisas que venho construindo.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => void fetchRepositories()}
-            disabled={refreshing}
-            aria-label="Atualizar projetos"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#3794FF]/50 bg-[#18181B] text-[#3794FF] transition-colors hover:border-[#3794FF] hover:bg-[#1D2938] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <RefreshCw
-              size={14}
-              className={refreshing ? "animate-spin" : ""}
-            />
-          </button>
-
-          <a
-            href={`https://github.com/${GITHUB_USERNAME}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-xs font-medium text-gray-400 transition-colors hover:text-[#3794FF]"
-          >
-            <Github size={15} />
-            GitHub
-            <ExternalLink size={11} />
-          </a>
-        </div>
+        <button
+          type="button"
+          onClick={() => void refresh()}
+          disabled={loading}
+          aria-label={isPT ? "Atualizar projetos" : "Refresh projects"}
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 text-neutral-400 transition-colors hover:border-white/25 hover:text-white disabled:opacity-40"
+        >
+          <RefreshCw size={13} className={loading ? "animate-spin" : ""} />
+        </button>
       </div>
 
-      {loading && (
+      {loading && projects.length === 0 && (
         <div className="grid gap-3 sm:grid-cols-2">
           {[1, 2, 3, 4].map((item) => (
             <div
               key={item}
-              className="h-40 animate-pulse rounded-xl border border-[#303038] bg-[#111113]"
+              className="h-52 animate-pulse rounded-xl border border-white/[0.07] bg-white/[0.02]"
             />
           ))}
         </div>
       )}
 
-      {!loading && error && repositories.length === 0 && (
-        <div className="rounded-xl border border-[#303038] bg-[#111113] p-6 text-center">
-          <Github className="mx-auto mb-3 text-[#FB923C]" size={24} />
-          <p className="text-sm font-medium text-white">
-            Não foi possível carregar os projetos.
+      {!loading && error && projects.length === 0 && (
+        <div className="rounded-xl border border-white/10 p-10 text-center">
+          <FaGithub className="mx-auto mb-4 text-neutral-500" size={22} />
+          <p className="text-sm text-white">
+            {isPT
+              ? "Não foi possível carregar os projetos agora."
+              : "Couldn't load the projects right now."}
           </p>
-          <p className="mt-2 text-xs text-gray-500">{error}</p>
+          <p className="mt-2 font-mono text-[11px] text-neutral-500">
+            {error}
+          </p>
           <button
             type="button"
-            onClick={() => void fetchRepositories()}
-            className="mt-4 text-xs font-semibold text-[#3794FF] hover:text-[#9CDCFE]"
+            onClick={() => void refresh()}
+            className="mt-5 text-xs text-white underline underline-offset-4"
           >
-            Tentar novamente
+            {isPT ? "Tentar novamente" : "Try again"}
           </button>
         </div>
       )}
 
-      {!loading && repositories.length > 0 && (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {repositories.map((repo, index) => {
-            const accent = PROJECT_COLORS[index % PROJECT_COLORS.length];
+      {!loading && !error && projects.length === 0 && (
+        <p className="rounded-xl border border-white/[0.07] p-10 text-center text-sm text-neutral-400">
+          {isPT
+            ? "Seus projetos públicos aparecerão aqui."
+            : "Public projects will appear here."}
+        </p>
+      )}
 
-            return (
+      {projects.length > 0 && (
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {projects.map((repo, index) => (
+            <li key={repo.id}>
               <a
-                key={repo.id}
                 href={repo.html_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Abrir projeto ${repo.name} no GitHub`}
-                className="group relative flex min-h-[160px] flex-col overflow-hidden rounded-xl border border-[#303038] bg-[#111113] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#55555F] hover:bg-[#151518] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3794FF]"
+                className="group flex h-full min-h-52 flex-col rounded-xl border border-white/[0.08] bg-white/[0.015] p-5 transition-colors hover:border-white/30 hover:bg-white/[0.03] sm:p-6"
               >
-                <div className="mb-3 flex items-center justify-between">
-                  <span
-                    className="text-sm font-semibold transition-colors group-hover:brightness-125"
-                    style={{
-                      ...CODE_FONT,
-                      color: accent,
-                    }}
-                  >
-                    {repo.name}
-                  </span>
-
-                  <ExternalLink
-                    size={14}
-                    className="text-gray-500 transition-colors group-hover:text-[#3794FF]"
+                <div className="flex items-start justify-between">
+                  <FolderCode
+                    size={19}
+                    strokeWidth={1.7}
+                    className="text-neutral-400"
                   />
+                  <span className="font-mono text-[11px] text-neutral-600">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                 </div>
 
-                <p className="line-clamp-2 min-h-9 text-xs leading-relaxed text-gray-400">
+                <h3 className="mt-4 break-words font-mono text-[17px] font-medium text-white">
+                  {repo.name}
+                </h3>
+
+                <p className="mt-2 text-[13px] leading-relaxed text-neutral-400">
                   {repo.description ||
-                    "Projeto sem descrição cadastrada."}
+                    (isPT ? "Projeto sem descrição." : "No description yet.")}
                 </p>
 
-                {repo.topics.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-x-2 gap-y-1.5">
-                    {repo.topics.slice(0, 3).map((topic, topicIndex) => (
+                {(repo.language || repo.topics.length > 0) && (
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {repo.language && (
+                      <span className="rounded-md border border-white/10 px-2 py-0.5 text-[11px] text-neutral-300">
+                        {repo.language}
+                      </span>
+                    )}
+                    {repo.topics.slice(0, 3).map((topic) => (
                       <span
                         key={topic}
-                        className="text-[10px] font-medium"
-                        style={{
-                          ...CODE_FONT,
-                          color:
-                            PROJECT_COLORS[
-                              (index + topicIndex + 1) %
-                                PROJECT_COLORS.length
-                            ],
-                        }}
+                        className="rounded-md border border-white/[0.07] px-2 py-0.5 font-mono text-[10.5px] text-neutral-500"
                       >
                         {topic}
                       </span>
@@ -231,60 +135,46 @@ export default function Projects() {
                   </div>
                 )}
 
-                <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[#303038] pt-3">
-                  {repo.language && (
-                    <span className="flex items-center gap-1.5 text-[10px] text-gray-300">
-                      <span
-                        className="h-1.5 w-1.5 rounded-full"
-                        style={{ backgroundColor: accent }}
-                      />
-                      {repo.language}
+                <div className="mt-auto flex items-center justify-between pt-5 text-[11px] text-neutral-500">
+                  <span className="flex items-center gap-3.5">
+                    <span className="flex items-center gap-1">
+                      <Star size={11} />
+                      {repo.stargazers_count}
                     </span>
-                  )}
-
-                  <span className="flex items-center gap-1 text-[10px] text-gray-400">
-                    <Star size={11} className="text-[#FACC15]" />
-                    {repo.stargazers_count}
+                    <span className="flex items-center gap-1">
+                      <GitFork size={11} />
+                      {repo.forks_count}
+                    </span>
+                    <span>{formatDate(repo.updated_at)}</span>
                   </span>
 
-                  <span className="flex items-center gap-1 text-[10px] text-gray-400">
-                    <GitFork size={11} className="text-[#E879F9]" />
-                    {repo.forks_count}
-                  </span>
-
-                  <span className="ml-auto text-[9px] text-gray-500">
-                    {formatDate(repo.updated_at)}
+                  <span className="flex items-center gap-1 font-mono uppercase tracking-wider text-neutral-400 transition-colors group-hover:text-white">
+                    {isPT ? "ver código" : "view code"}
+                    <ArrowUpRight
+                      size={12}
+                      className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
                   </span>
                 </div>
               </a>
-            );
-          })}
-        </div>
+            </li>
+          ))}
+        </ul>
       )}
 
-      {!loading && !error && repositories.length === 0 && (
-        <div className="rounded-xl border border-[#303038] bg-[#111113] p-6 text-center">
-          <p className="text-xs text-gray-400">
-            Seus projetos públicos aparecerão aqui.
-          </p>
-        </div>
-      )}
-
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[9px] text-gray-500">
-          Dados fornecidos pela API pública do GitHub.
-        </p>
-
-        {lastUpdated && (
-          <p className="text-[9px] text-gray-500">
-            Atualizado às{" "}
-            {lastUpdated.toLocaleTimeString("pt-BR", {
-              hour: "2-digit",
-              minute: "2-digit",
-            })}
-          </p>
-        )}
-      </div>
-    </section>
+      <a
+        href={`https://github.com/${GITHUB_USERNAME}?tab=repositories`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group mt-6 inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2.5 text-[13px] text-neutral-300 transition-colors hover:border-white/35 hover:text-white"
+      >
+        <FaGithub size={14} />
+        {isPT ? "Ver todos no GitHub" : "See all on GitHub"}
+        <ArrowUpRight
+          size={13}
+          className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        />
+      </a>
+    </div>
   );
 }

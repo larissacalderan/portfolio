@@ -1,15 +1,23 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { LanguageProvider } from "@/components/LanguageProvider";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jetbrains",
+});
 
 export const metadata: Metadata = {
-  title: "Larissa Calderan | Desenvolvedora Full-stack",
-  description: "Portfólio de Larissa Calderan, Desenvolvedora Full-stack.",
-  icons: {
-    icon: "/favicon.png",
-  },
+  title: "Larissa Calderan | Desenvolvedora Full Stack",
+  description:
+    "Portfólio de Larissa Calderan. Desenvolvedora em formação, apaixonada por tecnologia e desenvolvimento de software.",
 };
 
 export default function RootLayout({
@@ -17,12 +25,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const setInitialTheme = `(function(){try{var t=localStorage.getItem('theme'); if(!t){t = 'dark';} document.documentElement.setAttribute('data-theme', t);}catch(e){} })()`;
   return (
-    <html lang="pt-br" data-theme="dark" className="!scroll-smooth">
+    <html lang="pt-BR" data-theme="dark" className={mono.variable}>
       <body className={`${inter.className} overflow-x-hidden antialiased`}>
-        <script dangerouslySetInnerHTML={{ __html: setInitialTheme }} />
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

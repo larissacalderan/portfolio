@@ -1,58 +1,75 @@
-
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
-import { TECHNOLOGIES, isInvertedIcon } from "@/lib/data/tech-stack";
+
+import {
+  TECHNOLOGY_CATEGORIES,
+  isInvertedIcon,
+} from "@/lib/data/technologies";
+import { useLanguage } from "./LanguageProvider";
+
 
 export default function TechStack() {
+  const { language } = useLanguage();
+  const isPT = language === "PT";
+
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      aria-label="Tecnologias utilizadas"
-      className="relative left-1/2 w-screen max-w-none -translate-x-1/2 overflow-hidden border-y border-[#27272A] bg-[#09090B] py-7"
-    >
-      {/* IDENTIFICAÇÃO */}
-      <div className="mb-6 flex items-center justify-center gap-3">
-        <span className="h-px w-8 bg-[#569CD6]" />
+    <div className="border-b border-white/[0.07]">
+      {TECHNOLOGY_CATEGORIES.map((category, index) => {
+        const title = isPT ? category.title : category.en.title;
+        const description = isPT
+          ? category.description
+          : category.en.description;
 
-        <span className="font-mono text-[10px] font-medium uppercase tracking-[0.3em] text-[#858585]">
-          Tecnologias & ferramentas
-        </span>
-
-        <span className="h-px w-8 bg-[#569CD6]" />
-      </div>
-
-      {/* FAIXA ANIMADA */}
-      <div className="group relative flex overflow-hidden">
-        <div className="animate-scroll flex w-max items-center gap-4 group-hover:[animation-play-state:paused] md:gap-5">
-          {[...TECHNOLOGIES, ...TECHNOLOGIES].map((tech, index) => (
-            <div
-              key={`${tech}-${index}`}
-              title={tech}
-              className="group/icon flex shrink-0 items-center gap-3 rounded-lg border border-[#27272A] bg-[#111113] px-4 py-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#569CD6]"
-            >
-              <div className="relative h-7 w-7 shrink-0 md:h-8 md:w-8">
-                <Image
-                  src={`/${tech.toLowerCase()}`}
-                  alt={tech}
-                  fill
-                  sizes="32px"
-                  className={`object-contain ${
-                    isInvertedIcon(tech) ? "invert" : ""
-                  }`}
-                />
-              </div>
-
-              <span className="font-mono text-xs text-[#D4D4D4] transition-colors duration-300 group-hover/icon:text-[#4EC9B0]">
-                {tech}
+        return (
+          <section
+            key={category.title}
+            aria-labelledby={`categoria-${index}`}
+            className="grid gap-5 border-t border-white/[0.07] py-7 md:grid-cols-[230px_1fr] md:gap-10"
+          >
+            <div>
+              <span
+                className="font-mono text-[11px] text-neutral-500"
+              >
+                {String(index + 1).padStart(2, "0")}
               </span>
+              <h3
+                id={`categoria-${index}`}
+                className="mt-1 text-lg font-medium text-white"
+              >
+                {title}
+              </h3>
+              <p className="mt-1 text-[13px] leading-relaxed text-neutral-500">
+                {description}
+              </p>
             </div>
-          ))}
-        </div>
-      </div>
-    </motion.section>
+
+            <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+              {category.technologies.map((tech) => (
+                <li
+                  key={tech.name}
+                  className="group flex min-w-0 items-center gap-3 rounded-lg border border-white/[0.07] bg-white/[0.015] px-3 py-2.5 transition-colors hover:border-white/20"
+                >
+                  <span className="relative h-7 w-7 shrink-0 rounded-md bg-black/40">
+                    <Image
+                      src={`/${tech.icon}`}
+                      alt=""
+                      fill
+                      sizes="28px"
+                      className={`object-contain p-1 opacity-80 grayscale transition-[filter,opacity] group-hover:opacity-100 ${
+                        isInvertedIcon(tech.icon) ? "invert" : ""
+                      }`}
+                    />
+                  </span>
+                  <span className="truncate text-sm text-neutral-200">
+                    {tech.name}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
   );
 }
